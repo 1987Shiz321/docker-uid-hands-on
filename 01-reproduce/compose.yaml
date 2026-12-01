@@ -1,0 +1,7 @@
+services:
+  app:
+    build: ../app
+    init: true
+    # PUID/PGID を指定しないので、entrypoint はコンテナ内 UID 1000 (appuser) に切り替える
+    volumes:
+      - ./data:/data

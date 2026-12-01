@@ -1,0 +1,10 @@
+services:
+  app:
+    build: ../app
+    init: true
+    environment:
+      PUID: "0"
+      PGID: "0"
+    volumes:
+      # データは Git のチェックアウト先 (このリポジトリ) の外に置く
+      - ${HOME}/docker-uid-hands-on-data:/data

@@ -1,0 +1,10 @@
+services:
+  app:
+    build: ../app
+    init: true
+    environment:
+      # rootless Docker では、コンテナ内の root (0) がホストの自分 (1000) に対応する
+      PUID: "0"
+      PGID: "0"
+    volumes:
+      - ./data:/data
