@@ -33,7 +33,7 @@
 
 ```bash
 cd 04-data-dir
-docker compose up -d --build
+docker-compose up -d --build
 ```
 
 数秒待ってから確認します。
@@ -67,7 +67,7 @@ tar czf "backup-$(date +%F).tar.gz" -C "$HOME/docker-uid-hands-on-data" db logs 
 ## 片付け
 
 ```bash
-docker compose down
+docker-compose down
 rm -rf ~/docker-uid-hands-on-data
 ```
 

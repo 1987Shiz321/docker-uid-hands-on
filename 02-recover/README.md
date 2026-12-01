@@ -12,7 +12,7 @@
 
 ```bash
 cd 01-reproduce   # 01 からそのまま続けている場合は不要
-docker compose down   # コンテナが動いていれば止める
+docker-compose down   # コンテナが動いていれば止める
 
 docker run --rm -v "$PWD/data:/d" alpine chown -R 0:0 /d
 ```

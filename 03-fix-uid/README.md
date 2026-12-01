@@ -25,7 +25,7 @@ rootless Docker では、コンテナ内の root（UID 0）がホストの自分
 
 ```bash
 cd 03-fix-uid
-docker compose up -d --build
+docker-compose up -d --build
 ```
 
 数秒待ってから確認します。
@@ -34,7 +34,7 @@ docker compose up -d --build
 ls -ln data data/*
 # drwxr-xr-x 5 1000 1000 ... data  ← ホストの自分の持ち物になっている
 
-docker compose exec app ps -o user,pid,args
+docker-compose exec app ps -o user,pid,args
 # root         7 {app.sh} /bin/sh /usr/local/bin/app.sh   ← アプリはコンテナ内の root で動いている
 
 echo "edit from host" >> data/logs/app.log   # 成功する
@@ -43,7 +43,7 @@ echo "edit from host" >> data/logs/app.log   # 成功する
 コンテナを再起動しても、所有者は 1000 のままです。
 
 ```bash
-docker compose restart
+docker-compose restart
 ls -ln data
 ```
 
@@ -55,12 +55,12 @@ rootless Docker のコンテナ内の root は、ホストの**一般ユーザ�
 
 > [!TIP]
 > `PUID` のような仕組みがないイメージでは、`compose.yaml` で `user: "0:0"` と指定すれば同じ効果があります。
-> ただし、イメージの作りによっては、root で起動したあと entrypoint の中で別のユーザーに切り替えることがあります。アプリが最終的にどの UID で動いているかは、`docker compose exec <service> ps -o user,pid,args` で確認しましょう（`exec ... id` では、exec で起動したプロセスの UID しか分かりません）。
+> ただし、イメージの作りによっては、root で起動したあと entrypoint の中で別のユーザーに切り替えることがあります。アプリが最終的にどの UID で動いているかは、`docker-compose exec <service> ps -o user,pid,args` で確認しましょう（`exec ... id` では、exec で起動したプロセスの UID しか分かりません）。
 
 ## 片付け
 
 ```bash
-docker compose down
+docker-compose down
 rm -rf data   # sudo なしで消せる
 ```
 
